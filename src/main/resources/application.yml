@@ -1,0 +1,63 @@
+server:
+  port: 8080
+  servlet:
+    context-path: /springai/rag
+
+
+spring:
+  servlet:
+    multipart:
+      max-file-size: 20MB
+      max-request-size: 20MB
+  application:
+    name: xteammors-rag-server
+
+  # Redis配置（带密码）
+  data:
+    redis:
+      host: <redis ip address>
+      port: 6379
+      password: <redis password>
+      client-type: jedis
+      database: 0
+      timeout: 5000ms
+      connect-timeout: 2000ms
+      lettuce:
+        pool:
+          max-active: 8
+          max-idle: 8
+          min-idle: 0
+          max-wait: -1ms
+
+  # Spring AI 配置
+  ai:
+    openai:
+      # DeepSeek API配置
+      api-key: <DeepSeek api key>
+      base-url: https://api.deepseek.com
+      embedding:
+        enabled: false
+      chat:
+        options:
+          model: deepseek-chat
+          temperature: 0.7
+          max-tokens: 2000
+    transformers:
+      embedding:
+        enabled: true
+        model: sentence-transformers/all-MiniLM-L6-v2
+
+# 文件上传配置
+file:
+  upload:
+    max-size: 10000000
+    allowed-extensions: .pdf,.doc,.docx,.txt
+    storage-location: ./uploads
+
+# 日志配置
+logging:
+  level:
+    com.xteammors: DEBUG
+    org.springframework.ai: INFO
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} - %msg%n"
